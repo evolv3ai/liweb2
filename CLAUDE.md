@@ -4,59 +4,110 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the Larry's Interiors website project, a commercial flooring contractor website being built using the "Arcodo" HTML5 template. The project involves customizing a purchased architecture/interior design template for a flooring business.
+This is a static HTML website project for **Larry's Interiors**, a commercial flooring company. The goal is to adapt content from an existing website into the Arcke HTML5 template.
 
-## Directory Structure
+### Directory Structure
 
-- **new-build/**: Active development directory containing the customized HTML template
-- **HTML - template orig/**: Original unmodified Arcodo template for reference
-- **DOCUMENTATION/**: Template documentation from the vendor
-- **new-larrysinteriors-com/**: Planning assets including sitemap and homepage mockup
+- **`/new-build/`** - Target template (Arcke architecture/interior design HTML5 template) where content should be populated
+- **`/new-larrysinteriors-com/`** - Source content including sitemap and homepage screenshots for reference
+- **`/arcke-documentation/`** - Original template documentation (explains customization options)
+- **`/arcke - template orig/`** - Original unmodified template backup
 
-## Technology Stack
+### Key Files
 
-- **HTML5** static website (no build system)
-- **Bootstrap 5** for responsive grid and components
-- **jQuery 3** for DOM manipulation
-- **Key libraries**: Owl Carousel (sliders), WOW.js (scroll animations), CounterUp (animated counters), Animate.css
+- Logo: `new-build/assets/images/logo-white.png` (new Larry's Interiors logo)
+- Source sitemap: `new-larrysinteriors-com/sitemap.md` (defines site navigation structure)
+- Homepage reference: `new-larrysinteriors-com/homepage.png` and related screenshots
 
-## File Locations
+## Template Structure (Arcke)
 
-- **Main styles**: `new-build/assets/css/master.css` - Custom template styles, edit here for visual changes
-- **Custom JavaScript**: `new-build/assets/js/master.js` - Template JS (carousel config, scroll handlers)
-- **Form validation**: `new-build/assets/js/validator.js`
-- **SCSS source**: `new-build/assets/scss/` - Available if preprocessing is needed
-- **Images**: `new-build/assets/img/`
+The template uses Bootstrap 5 with these key components:
 
-## CSS Variables (master.css)
+### CSS Stack
+- Bootstrap 5 (`assets/css/bootstrap.min.css`)
+- Owl Carousel (`assets/css/owl.carousel.min.css`)
+- Animate.css for scroll animations
+- Font Awesome and Flaticon for icons
+- Main styles in `assets/css/style.css`
+- Responsive overrides in `assets/css/responsive.css`
 
-```css
---primary: #FDC830;    /* Yellow accent color */
---light: #F8F8F8;      /* Light text/backgrounds */
---dark: #111212;       /* Dark background */
---light-dark: #161616; /* Slightly lighter dark */
-```
+### JavaScript Dependencies
+- jQuery 3.6.2
+- Bootstrap 5
+- Owl Carousel (sliders, carousels)
+- WOW.js (scroll animations)
+- Isotope (portfolio filtering)
+- Counterup (animated counters)
+- Venobox (lightbox)
+- Theme scripts in `assets/js/theme.js`
 
-## HTML Pages
+### Page Templates Available
+- `index.html`, `index-2.html` - Homepage variants
+- `about.html` - About page
+- `service.html`, `service-details.html` - Services pages
+- `portfolio*.html` - Portfolio/work showcase (6 variants)
+- `team.html` - Team members page
+- `contact.html` - Contact form page
+- `blog-grid.html`, `blog-details.html` - Blog pages
+- `shop*.html`, `cart.html` - E-commerce (if needed)
+- `pricing.html` - Pricing tables
 
-All pages in `new-build/`:
-- index.html (homepage)
-- about.html, service.html, contact.html
-- project.html, feature.html, team.html
-- appointment.html, testimonial.html
-- 404.html
+## Content Mapping (Larry's Interiors → Arcke)
 
-## Target Site Structure (from sitemap)
+Based on the sitemap, map content as follows:
 
-The final Larry's Interiors site should have:
-- Services (Budgeting, Project Management, Floor Survey, Concrete Prep, etc.)
-- Products (Carpet, Tile, Sports Flooring, Epoxy)
-- Client types (Contractor, Facility Manager, Healthcare, Education, etc.)
-- Our Work, About, News pages
+| Larry's Interiors Section | Arcke Template Page |
+|---------------------------|---------------------|
+| Home | `index.html` |
+| Services (10 sub-items) | `service.html` + `service-details.html` |
+| Products (4 categories) | Can use `portfolio.html` or `shop.html` |
+| Our Clients (7 types) | Custom section or `about.html` |
+| Our Work | `portfolio.html` variants |
+| About | `about.html` |
+| News | `blog-grid.html` |
+| Contact | `contact.html` |
 
-## Development Notes
+## Common Customization Tasks
 
-- No build tools required - edit HTML/CSS/JS directly
-- Test locally by opening HTML files in browser
-- Fonts: Albert Sans (headings), DM Sans (body) via Google Fonts
-- Dark theme by default (light text on dark backgrounds)
+### Changing the Logo
+Replace logo references in HTML files. The template uses logos in:
+- Navigation header: `assets/images/logo.png`
+- Sticky header: `assets/images/logo.png`
+- Sidebar: `assets/images/logo.png`
+- Footer: `assets/images/logo.png`
+
+Use `logo-white.png` for dark backgrounds.
+
+### Updating Navigation
+Menu structure is in the `<nav class="hendre_menu">` section. Duplicate for both desktop and mobile menu areas.
+
+### Modifying Color Scheme
+Primary colors are in `assets/css/theme-default.css`. Main brand colors use CSS variables.
+
+### Contact Information
+Update in footer section and contact page. Email form uses Formspree by default.
+
+## Business Context
+
+Larry's Interiors services (from sitemap):
+- Budgeting & Specification
+- Project Management & Safety
+- Floor Survey & Measurement
+- Concrete Surface Prep
+- Moisture & Alkalinity Testing
+- SUPERCAP Concrete Leveling
+- Unique & Complex Installation
+- Polished Concrete
+- Specialty Coatings & Finishes
+- Flooring Maintenance
+
+Product categories:
+- Carpet & Resilient
+- Tile & Stone
+- Sports Flooring
+- Epoxy & Polished Concrete
+
+Client types served:
+- General Contractor, Facility Manager, Healthcare, Education, Real Estate Broker, Architect, Building Owner
+
+Contact: Kilgore Texas: (903) 983-3466 | info@larrysinteriors.com
